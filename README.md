@@ -1,6 +1,6 @@
 # Tariq Lukis · Game development
 
-[Portfolio](https://tariqlukis.github.io/) · [Play Air Raid](https://tariqlukis.github.io/air-raid/)
+[Portfolio](https://tariqlukis.github.io/air-raid/) · [Play Air Raid](https://tariqlukis.github.io/air-raid/play/)
 
 ## Air Raid
 

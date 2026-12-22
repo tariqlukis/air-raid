@@ -31,7 +31,7 @@ footer{border-top:1px solid var(--line);color:#bed0bd}
 #stage{position:relative;background:#021301;overflow:hidden;border-radius:10px;isolation:isolate}
 #stage:fullscreen{display:grid;place-items:center;background:black}
 canvas{aspect-ratio:32/15;outline:0;max-height:100vh;object-fit:contain}
-#loading{position:absolute;inset:0;background:linear-gradient(#021301bf,#021301ed),url(air-raid/cover.jpg) center/cover;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center;padding:10px}
+#loading{position:absolute;inset:0;background:linear-gradient(#021301bf,#021301ed),url(play/cover.jpg) center/cover;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center;padding:10px}
 #loading[hidden]{display:none}
 progress{accent-color:var(--accent);width:min(280px,80%)}
 kbd{display:inline-block;border:1px solid #647065;border-radius:5px;padding:3px 9px;color:white}
