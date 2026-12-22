@@ -21,7 +21,7 @@ video,canvas{display:block;width:100%;aspect-ratio:1168/522;object-fit:cover}
 button,.play{background:var(--green);border:0;border-radius:8px;cursor:pointer;color:#021301;font:700 17px "DM Sans",Arial,sans-serif;padding:16px 22px}
 .play{min-width:200px}
 button:hover,.play:hover{color:#021301;background:#fff}section a:hover{color:#fff}
-#motion{position:absolute;bottom:15px;right:15px;background:#021301da;color:white;border:1px solid #ffffff60;border-radius:50%;padding:0;width:42px;height:42px}
+.motion{position:absolute;bottom:15px;right:15px;background:#021301da;color:white;border:1px solid #ffffff60;border-radius:50%;padding:0;width:42px;height:42px}
 .info{padding:clamp(20px,4vw,42px)}
 p{max-width:62ch;color:#e0ece0;margin:0 0 18px;font-size:18px;line-height:1.65}
 .info p{margin:0}
@@ -38,3 +38,13 @@ kbd{display:inline-block;border:1px solid #647065;border-radius:5px;padding:3px 
 @media(max-width:720px){.info,.intro{align-items:stretch;flex-direction:column}.intro{margin-top:28px}section{grid-template-columns:1fr;margin:36px 0}p{font-size:16px}.bar{gap:10px}footer{font-size:13px}}
 
 
+
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.games article{display:flex;flex-direction:column}
+.games .info{align-items:stretch;flex-direction:column;padding:clamp(20px,2.4vw,32px);gap:24px;flex:1}
+.games h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.045em}
+.games p{font-size:17px}
+.games video{aspect-ratio:16/9;object-fit:contain;background:#000}
+.games .motion{width:36px;height:36px;bottom:9px;right:9px}
+section+section{border-top:1px solid var(--line);padding-top:44px}
+@media(max-width:760px){.games{grid-template-columns:1fr}.games video{aspect-ratio:auto}.games h2{font-size:clamp(32px,9vw,52px)}.games p{font-size:16px}}

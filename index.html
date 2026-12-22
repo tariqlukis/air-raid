@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tariq Lukis · Game Developer</title>
-<meta name="description" content="Play Air Raid, a 3D arcade football game by Tariq Lukis, and explore the Unity and C# systems behind it.">
+<meta name="description" content="Play Air Raid and Walk Em Down, two browser games by Tariq Lukis built with Unity and C#.">
 <meta property="og:image" content="https://tariqlukis.github.io/air-raid/play/cover.jpg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="tl.svg"></head>
 <body>
 <header><a href="./" class="brand"><b>TL</b> Tariq Lukis</a><a href="https://github.com/tariqlukis">GitHub ↗</a></header>
 <main>
 <div class="intro"><h1>Game development</h1><span>Unity &nbsp; / &nbsp; C#</span></div>
+<div class="games">
 <article>
 <div class="feature">
 <video loop muted playsinline preload="metadata" poster="play/cover.jpg" src="play/play.mp4" aria-label="Air Raid gameplay preview"></video>
-<button id="motion" aria-label="Play preview">▶</button>
+<button class="motion" aria-label="Play Air Raid preview">▶</button>
 </div>
 <div class="info">
 <div><small>01 &nbsp; / &nbsp; Arcade football</small>
@@ -24,19 +25,40 @@
 <a class="play" href="play/">Play Air Raid <span>↗</span></a>
 </div>
 </article>
-<section><h3>Behind the game</h3>
+<article>
+<div class="feature">
+<video loop muted playsinline preload="metadata" poster="/walk-em-down/cover.jpg" src="/walk-em-down/preview.mp4" aria-label="Walk Em Down gameplay preview"></video>
+<button class="motion" aria-label="Play Walk Em Down preview">▶</button>
+</div>
+<div class="info">
+<div><small>02 &nbsp; / &nbsp; 3D brawler</small>
+<h2>Walk Em Down</h2>
+<p>Fight your way down a city street as a zombie. Step through the portal and survive three waves of robots.</p></div>
+<a class="play" href="/walk-em-down/">Play Walk Em Down <span>↗</span></a>
+</div>
+</article>
+</div>
+<section><h3>Air Raid</h3>
 <div><p>I built Air Raid as a school project in Unity 6. I wanted each throw to feel like a timing decision. A bigger receiver is worth 250 points, but waiting for that pass can give a defender time to move into the lane.</p>
 <p>I wrote the quarterback controls, randomized player spawning and scoring in C#. I connected the catch animations, particles and sound effects to the same collision events so players get immediate feedback.</p>
 <a href="https://github.com/tariqlukis/air-raid#air-raid">Project notes &amp; credits ↗</a></div></section>
+<section><h3>Walk Em Down</h3>
+<div><p>I designed the first level around one-on-one fights so players can practice blocking and timing their attacks. In the second level, robots chase the player in waves of 5, 8 and 12.</p>
+<p>I wrote the combat, enemy movement and wave spawning in C#. I also made the soundtrack, including tracks I worked on with friends.</p>
+<a href="https://github.com/tariqlukis/walk-em-down#credits">Project notes &amp; credits ↗</a></div></section>
 </main>
 <footer>Tariq Lukis <a href="https://github.com/tariqlukis/air-raid">Portfolio repository ↗</a></footer>
 <script>
-const v=document.querySelector('video'), b=document.querySelector('#motion');
-function update(){b.textContent=v.paused?'▶':'Ⅱ'; b.setAttribute('aria-label',v.paused?'Play preview':'Pause preview')}
-v.onplay=v.onpause=update;
-b.onclick=()=>v.paused?v.play():v.pause();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(update);
+document.querySelectorAll('.feature').forEach(box=>{
+ const v=box.querySelector('video'), b=box.querySelector('button');
+ function update(){
+  b.textContent=v.paused?'▶':'Ⅱ';
+  b.setAttribute('aria-label',(v.paused?'Play ':'Pause ')+v.getAttribute('aria-label'));
+ }
+ v.onplay=v.onpause=update;
+ b.onclick=()=>v.paused?v.play().catch(update):v.pause();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(update);
+});
 </script>
 </body>
 </html>
-
