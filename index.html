@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tariq Lukis · Game Developer</title>
+<meta name="description" content="Play Air Raid, a 3D arcade football game by Tariq Lukis, and explore the Unity and C# systems behind it.">
+<meta property="og:image" content="https://tariqlukis.github.io/air-raid/cover.jpg">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="tl.svg"></head>
+<body>
+<header><a href="./" class="brand"><b>TL</b> Tariq Lukis</a><a href="https://github.com/tariqlukis">GitHub ↗</a></header>
+<main>
+<div class="intro"><h1>Game development</h1><span>Unity &nbsp; / &nbsp; C#</span></div>
+<article>
+<div class="feature">
+<video loop muted playsinline preload="metadata" poster="air-raid/cover.jpg" src="air-raid/play.mp4" aria-label="Air Raid gameplay preview"></video>
+<button id="motion" aria-label="Play preview">▶</button>
+</div>
+<div class="info">
+<div><small>01 &nbsp; / &nbsp; Arcade football</small>
+<h2>Air Raid</h2>
+<p>Read the defense, line up a throw and hit a moving receiver. You get three interceptions before the game ends.</p></div>
+<a class="play" href="air-raid/">Play Air Raid <span>↗</span></a>
+</div>
+</article>
+<section><h3>Behind the game</h3>
+<div><p>I built Air Raid as a school project in Unity 6. I wanted each throw to feel like a timing decision. A bigger receiver is worth 250 points, but waiting for that pass can give a defender time to move into the lane.</p>
+<p>I wrote the quarterback controls, randomized player spawning and scoring in C#. I connected the catch animations, particles and sound effects to the same collision events so players get immediate feedback.</p>
+<a href="https://github.com/tariqlukis/tariqlukis.github.io#air-raid">Project notes &amp; credits ↗</a></div></section>
+</main>
+<footer>Tariq Lukis <a href="https://github.com/tariqlukis/tariqlukis.github.io">Portfolio repository ↗</a></footer>
+<script>
+const v=document.querySelector('video'), b=document.querySelector('#motion');
+function update(){b.textContent=v.paused?'▶':'Ⅱ'; b.setAttribute('aria-label',v.paused?'Play preview':'Pause preview')}
+v.onplay=v.onpause=update;
+b.onclick=()=>v.paused?v.play():v.pause();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(update);
+</script>
+</body>
+</html>
+

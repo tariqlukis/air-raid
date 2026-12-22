@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Air Raid · Tariq Lukis</title>
+<meta name="description" content="A free 3D football passing game in your browser. Use the arrow keys to move and Space to throw.">
+<meta property="og:image" content="https://tariqlukis.github.io/air-raid/cover.jpg">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../tl.svg"></head>
+<body>
+<header><a href="../" class="brand"><b>TL</b> Tariq Lukis</a><a href="../">← Portfolio</a></header>
+<main>
+<div class="bar"><h1>Air Raid</h1><button id="full">Full screen ↗</button></div>
+<div id="stage">
+<canvas id="game" width="1152" height="540" tabindex="0" aria-label="Air Raid game. Move with the left and right arrow keys. Press Space to throw."></canvas>
+<div id="loading"><span id="status" role="status">Loading Air Raid…</span><progress max="1" value="0"></progress><button id="retry" hidden>Retry</button></div>
+</div>
+<div class="bar"><div><kbd>←</kbd> <kbd>→</kbd> Move &nbsp; <kbd>Space</kbd> Throw</div><span class="label">Desktop keyboard required</span></div>
+<section><h3>How to play</h3><div>
+<p>Click Start, move the quarterback into position and lead your receiver. A catch earns 100 points. Hit the bigger receiver for 250.</p>
+<p>Each interception costs one life. After three interceptions, click Restart to try again.</p>
+</div></section>
+</main>
+<footer>Built by Tariq Lukis <a href="https://github.com/tariqlukis/tariqlukis.github.io#air-raid">Credits ↗</a></footer>
+<script>
+const game=document.querySelector('#game'), loading=document.querySelector('#loading'),
+statusText=document.querySelector('#status'),progress=document.querySelector('progress'),
+retry=document.querySelector('#retry'),full=document.querySelector('#full');
+retry.onclick=()=>location.reload();
+function fail(reason){
+ console.error(reason);
+ loading.hidden=false;progress.hidden=true;retry.hidden=false;
+ statusText.textContent='Could not start Air Raid. Try a desktop browser with WebGL 2 and hardware acceleration enabled.';
+}
+const loader=document.createElement('script');
+loader.src='Build/AirRaid.loader.js';
+loader.onerror=()=>fail('Unable to load Unity');
+loader.onload=()=>createUnityInstance(game,{
+ dataUrl:'Build/AirRaid.data.unityweb',
+ frameworkUrl:'Build/AirRaid.framework.js.unityweb',
+ codeUrl:'Build/AirRaid.wasm.unityweb',
+ streamingAssetsUrl:'StreamingAssets',
+ companyName:'Tariq Lukis',productName:'Air Raid',productVersion:'1.0',
+ devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)
+},v=>{progress.value=v; statusText.textContent=v>=.9?'Starting Air Raid…':'Loading Air Raid · '+Math.round(v*100)+'%'}).then(instance=>{
+ loading.hidden=true;game.focus({preventScroll:true});
+ full.onclick=()=>instance.SetFullscreen(1);full.disabled=false;
+}).catch(fail);
+full.disabled=true;
+document.body.append(loader);
+window.addEventListener('keydown',e=>{if(document.activeElement===game && ['ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault()});
+</script>
+</body>
+</html>
+
