@@ -1,6 +1,6 @@
 # Tariq Lukis · Game development
 
-[Portfolio](https://tariqlukis.github.io/air-raid/) · [Play Air Raid](https://tariqlukis.github.io/air-raid/play/)
+[Portfolio](https://tariqlukis.github.io/play/) · [Play Air Raid](https://tariqlukis.github.io/air-raid/play/)
 
 ## Air Raid
 
@@ -28,4 +28,4 @@ Game design, gameplay programming and integration by Tariq Lukis. The project us
 
 ### Repository
 
-This repository hosts the portfolio, a gameplay preview and the compiled browser game. The Unity project and editable asset packs are kept separately. To preview the site locally, run `python -m http.server 8000` in this directory and open [localhost](http://localhost:8000/).
+This repository hosts Air Raid, its gameplay preview and a redirect to the portfolio. The Unity project and editable asset packs are kept separately. To preview the site locally, run `python -m http.server 8000` in this directory and open [localhost](http://localhost:8000/).
