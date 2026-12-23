@@ -6,7 +6,7 @@
 <title>Play Air Raid · Tariq Lukis</title>
 <meta name="description" content="A free 3D football passing game in your browser. Use the arrow keys to move and Space to throw.">
 <meta property="og:image" content="https://tariqlukis.github.io/air-raid/play/cover.jpg">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=3">
 <link rel="icon" href="../tl.svg"></head>
 <body>
 <header><a href="/play/" class="brand"><b>TL</b> Tariq Lukis</a><a href="/play/">← Portfolio</a></header>
@@ -18,11 +18,15 @@
 </div>
 <div class="bar"><div><kbd>←</kbd> <kbd>→</kbd> Move &nbsp; <kbd>Space</kbd> Throw</div><span class="label">Desktop keyboard required</span></div>
 <section><h3>How to play</h3><div>
-<p>Click Start, move the quarterback into position and lead your receiver. A catch earns 100 points. Hit the bigger receiver for 250.</p>
+<p>Click Start, move the quarterback into position and lead your receiver. Aim for the larger receiver to earn bonus points.</p>
 <p>Each interception costs one life. After three interceptions, click Restart to try again.</p>
 </div></section>
+<section><h3>About Air Raid</h3>
+<div><p>A routine completion earns 100 points. Waiting for the bonus receiver can earn 250, but it gives defenders time to close the passing lane. The challenge is to anticipate where each player will be when the ball arrives.</p>
+<p>I programmed the quarterback controls and ball movement in C#. A weighted spawn system varies the mix of receivers and defenders. I used the same collision event to update the score or lives and trigger the matching animation, sound and particle effects.</p>
+<a href="https://github.com/tariqlukis/air-raid#air-raid">Project notes &amp; credits ↗</a></div></section>
 </main>
-<footer>Built by Tariq Lukis <a href="https://github.com/tariqlukis/air-raid#air-raid">Credits ↗</a></footer>
+<footer>Built by Tariq Lukis <a href="/play/">All games ↗</a></footer>
 <script>
 const game=document.querySelector('#game'), loading=document.querySelector('#loading'),
 statusText=document.querySelector('#status'),progress=document.querySelector('progress'),
